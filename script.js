@@ -28,6 +28,12 @@ if (menuToggle && primaryNav) {
     }
   });
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMenu();
+    }
+  });
+
   window.addEventListener('resize', () => {
     if (window.innerWidth > 768) {
       closeMenu();
@@ -38,8 +44,9 @@ if (menuToggle && primaryNav) {
 /* Rotating Kinetic Role Type */
 const rotatorEl = document.getElementById('rotator-word');
 const roles = [
+  'ONCAMPUSFOOD LIVE',
+  '10-MIN HOSTEL DELIVERY',
   'FULL-STACK WEB APPS',
-  'CAMPUS DELIVERY SYSTEMS',
   'GEMINI AI ASSISTANTS',
   'KOTLIN ANDROID TOOLS'
 ];
@@ -197,7 +204,6 @@ if (canvas) {
   let scrollVelocity = 0;
 
   window.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
     targetX = (e.clientX / window.innerWidth - 0.5) * 2;
     targetY = (e.clientY / window.innerHeight - 0.5) * 2;
   }, { passive: true });
